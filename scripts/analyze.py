@@ -293,10 +293,45 @@ def main():
     with open(out / "rq3_curves.json", "w") as f:
         json.dump({"grid_s": grid.tolist(), "curves": curves}, f)
 
+    # ------------------------------------------------------------ supplementary (descriptive only)
+    # Reference value added after the run: expected accuracy of picking one class uniformly at random
+    # from the class list given in the prompt. Used only as context, no tests.
+    chance = float(np.mean([1 / len(pave_items[i]["harmful_classes"]) for i in common_p]))
+    supp = {"random_pick_reference": chance, "errors": {}, "single_class_acc": {}, "dist_ratio_median": {},
+            "session_acc": {}}
+    for c in configs:
+        cnt = {"correct": 0, "wrong_class": 0, "oov": 0, "null": 0, "invalid": 0}
+        for i in common_p:
+            g = P[c][i]
+            listed = {x.strip().lower() for x in pave_items[i]["harmful_classes"]}
+            if g["hazard_correct"]:
+                cnt["correct"] += 1
+            elif not g["json_valid"]:
+                cnt["invalid"] += 1
+            elif g["pred_nearest"] is None:
+                cnt["null"] += 1
+            elif g["pred_nearest"] not in listed:
+                cnt["oov"] += 1
+            else:
+                cnt["wrong_class"] += 1
+        supp["errors"][c] = cnt
+        single = [i for i in common_p if len(pave_items[i]["harmful_classes"]) == 1]
+        supp["single_class_acc"][c] = {"n": len(single),
+                                       "acc": float(np.mean([P[c][i]["hazard_correct"] for i in single]))}
+        ratios = [P[c][i]["pred_nearest_dist"] / pave_items[i]["gt_nearest_dist"] for i in common_p
+                  if P[c][i]["hazard_correct"] and P[c][i].get("pred_nearest_dist")]
+        supp["dist_ratio_median"][c] = float(np.median(ratios)) if ratios else None
+        by_s = {}
+        for i in common_p:
+            by_s.setdefault(pave_items[i]["session"], []).append(P[c][i]["hazard_correct"])
+        supp["session_acc"][c] = {k: float(np.mean(v)) for k, v in sorted(by_s.items())}
+    summary["supplementary"] = supp
+    write_csv(out / "errors_nearest.csv", [{"config": c, **supp["errors"][c]} for c in configs])
+
     with open(out / "summary.json", "w") as f:
         json.dump(summary, f, indent=2)
 
-    make_figures(out, configs, P, common_p, grid, curves)
+    make_figures(out, configs, P, common_p, grid, curves, chance)
     print(json.dumps({"n_pave": len(common_p), "n_vqa": len(common_v), "configs": configs}))
 
 
@@ -307,7 +342,7 @@ def summary_val(rows, c, k):
     return float("nan")
 
 
-def make_figures(out, configs, P, ids, grid, curves):
+def make_figures(out, configs, P, ids, grid, curves, chance=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -346,12 +381,15 @@ def make_figures(out, configs, P, ids, grid, curves):
         ax.plot(grid, [100 * v for v in curves[c]], ls, color=color[c], lw=1.2, label=LABEL[c])
     for d in (1, 3, 10):
         ax.axvline(d, color="gray", lw=0.4, ls=":")
+    if chance is not None:
+        ax.axhline(100 * chance, color="gray", lw=0.8)
+        ax.text(0.2, 100 * chance - 4, "random pick from list", fontsize=6, color="gray")
     ax.set_xlabel("Deadline d (s)")
     ax.set_ylabel("Timely accuracy (%)")
     ax.set_xlim(0, 15)
-    ax.set_ylim(bottom=0)
+    ax.set_ylim(0, 62)
     ax.grid(lw=0.3, alpha=0.5)
-    ax.legend(fontsize=6.5, frameon=False, loc="lower right")
+    ax.legend(fontsize=6.5, frameon=False, loc="upper left", ncol=3)
     fig.tight_layout()
     fig.savefig(out / "fig_timely.pdf")
     fig.savefig(out / "fig_timely.png", dpi=200)

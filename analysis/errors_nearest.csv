@@ -1,0 +1,6 @@
+config,correct,wrong_class,oov,null,invalid
+3b-bf16,85,138,39,19,19
+3b-8bit,83,138,35,22,22
+3b-4bit,56,121,92,20,11
+7b-8bit,131,135,20,12,2
+7b-4bit,86,144,56,14,0
