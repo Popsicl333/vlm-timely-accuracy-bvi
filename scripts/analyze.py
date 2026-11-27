@@ -325,6 +325,28 @@ def main():
         for i in common_p:
             by_s.setdefault(pave_items[i]["session"], []).append(P[c][i]["hazard_correct"])
         supp["session_acc"][c] = {k: float(np.mean(v)) for k, v in sorted(by_s.items())}
+    # accuracy among answers that named a listed class; multi-class items and their chance level;
+    # list-position split (classes are listed alphabetically); decode share of total latency
+    multi = [i for i in common_p if len(pave_items[i]["harmful_classes"]) > 1]
+    first_is_nearest = [i for i in multi if pave_items[i]["harmful_classes"][0] == pave_items[i]["gt_nearest"]]
+    first_not_nearest = [i for i in multi if i not in set(first_is_nearest)]
+    supp["multi_class"] = {"n": len(multi),
+                           "random_pick_reference": float(np.mean([1 / len(pave_items[i]["harmful_classes"])
+                                                                   for i in multi])),
+                           "n_first_listed_is_nearest": len(first_is_nearest)}
+    supp["first_listed_baseline_all"] = float(np.mean([pave_items[i]["harmful_classes"][0] ==
+                                                       pave_items[i]["gt_nearest"] for i in common_p]))
+    supp["in_list_acc"], supp["multi_acc"], supp["position_split"], supp["decode_share_median"] = {}, {}, {}, {}
+    for c in configs:
+        inl = [i for i in common_p if P[c][i]["json_valid"] and P[c][i]["pred_nearest"] in
+               {x.strip().lower() for x in pave_items[i]["harmful_classes"]}]
+        supp["in_list_acc"][c] = {"n": len(inl), "acc": float(np.mean([P[c][i]["hazard_correct"] for i in inl]))}
+        supp["multi_acc"][c] = float(np.mean([P[c][i]["hazard_correct"] for i in multi]))
+        supp["position_split"][c] = {
+            "acc_nearest_listed_first": float(np.mean([P[c][i]["hazard_correct"] for i in first_is_nearest])),
+            "acc_otherwise": float(np.mean([P[c][i]["hazard_correct"] for i in first_not_nearest]))}
+        supp["decode_share_median"][c] = float(np.median([(P[c][i]["total_s"] - P[c][i]["ttft_s"]) /
+                                                          P[c][i]["total_s"] for i in common_p]))
     summary["supplementary"] = supp
     write_csv(out / "errors_nearest.csv", [{"config": c, **supp["errors"][c]} for c in configs])
 

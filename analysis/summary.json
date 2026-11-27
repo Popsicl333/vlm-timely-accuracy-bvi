@@ -965,6 +965,70 @@
         "PAVE/hGET1IOjvnkKpvWAswZy_gOCE5QPnL83/camera_head/left/": 0.8,
         "PAVE/zis8Rpau1eqFncWiOgLfarbbFMzIBBjs/camera_head/left/": 0.2
       }
+    },
+    "multi_class": {
+      "n": 247,
+      "random_pick_reference": 0.2392616155774051,
+      "n_first_listed_is_nearest": 99
+    },
+    "first_listed_baseline_all": 0.5066666666666667,
+    "in_list_acc": {
+      "3b-bf16": {
+        "n": 223,
+        "acc": 0.3811659192825112
+      },
+      "3b-8bit": {
+        "n": 221,
+        "acc": 0.3755656108597285
+      },
+      "3b-4bit": {
+        "n": 177,
+        "acc": 0.3163841807909605
+      },
+      "7b-8bit": {
+        "n": 266,
+        "acc": 0.4924812030075188
+      },
+      "7b-4bit": {
+        "n": 230,
+        "acc": 0.3739130434782609
+      }
+    },
+    "multi_acc": {
+      "3b-bf16": 0.26720647773279355,
+      "3b-8bit": 0.24696356275303644,
+      "3b-4bit": 0.2145748987854251,
+      "7b-8bit": 0.32793522267206476,
+      "7b-4bit": 0.17408906882591094
+    },
+    "position_split": {
+      "3b-bf16": {
+        "acc_nearest_listed_first": 0.41414141414141414,
+        "acc_otherwise": 0.16891891891891891
+      },
+      "3b-8bit": {
+        "acc_nearest_listed_first": 0.41414141414141414,
+        "acc_otherwise": 0.13513513513513514
+      },
+      "3b-4bit": {
+        "acc_nearest_listed_first": 0.32323232323232326,
+        "acc_otherwise": 0.14189189189189189
+      },
+      "7b-8bit": {
+        "acc_nearest_listed_first": 0.3838383838383838,
+        "acc_otherwise": 0.2905405405405405
+      },
+      "7b-4bit": {
+        "acc_nearest_listed_first": 0.23232323232323232,
+        "acc_otherwise": 0.13513513513513514
+      }
+    },
+    "decode_share_median": {
+      "3b-bf16": 0.7117741101090913,
+      "3b-8bit": 0.5866279414722986,
+      "3b-4bit": 0.47810261281893385,
+      "7b-8bit": 0.6116650816010389,
+      "7b-4bit": 0.48973644192598464
     }
   }
 }
