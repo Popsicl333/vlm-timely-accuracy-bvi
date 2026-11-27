@@ -1,0 +1,18 @@
+# Pinned mlx-community Qwen2.5-VL-Instruct conversions (commit SHAs recorded 2026-11-19).
+# config name -> Hugging Face repo id + exact revision.
+models:
+  3b-bf16:
+    repo: mlx-community/Qwen2.5-VL-3B-Instruct-bf16
+    revision: 33765717028a7f0514ea1d213035cddf4b32c500
+  3b-8bit:
+    repo: mlx-community/Qwen2.5-VL-3B-Instruct-8bit
+    revision: e84150044012b0306fd260706aa336b8d9aff945
+  3b-4bit:
+    repo: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
+    revision: 46d4cf06a06ffc1a766c214174f9cbed2f45bcab
+  7b-8bit:
+    repo: mlx-community/Qwen2.5-VL-7B-Instruct-8bit
+    revision: cb8e0fbe4aa086c19a3d8aaa43e79919594611f9
+  7b-4bit:
+    repo: mlx-community/Qwen2.5-VL-7B-Instruct-4bit
+    revision: fdcc572e8b05ba9daeaf71be8c9e4267c826ff9b

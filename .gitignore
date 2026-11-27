@@ -1,0 +1,19 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# third-party data: re-download with the scripts (see REPLICATION.md); not redistributed
+data/sanpo_frames/
+data/vqa/images/
+data/vqa/raw/
+data/pave/.cache/
+data/pave/PAVE.jsonl
+data/pave/PAVE_train.jsonl
+data/pave/PAVE_train85.jsonl
+
+# noisy console capture (progress bars); logs/run_all.log and results/*/*.log are kept
+logs/run_all.stdout
+logs/pilot_7b8.out
+logs/download_sanpo.log

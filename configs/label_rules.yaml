@@ -1,0 +1,4 @@
+# Label rules applied to PAVE ground truth after sampling (scripts/make_sample.py).
+# The 300 item ids are drawn first (seed 42) and are unaffected by these rules.
+exclude_harmful_classes:
+  - sky   # not a physical obstacle a pedestrian can collide with or trip on; PAVE's depth values for it (e.g. 0.5 m) are not meaningful

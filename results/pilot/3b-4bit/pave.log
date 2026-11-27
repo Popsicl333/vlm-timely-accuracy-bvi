@@ -1,0 +1,54 @@
+2026-11-19T22:22:30+00:00 config=3b-4bit model=mlx-community/Qwen2.5-VL-3B-Instruct-4bit@46d4cf06a06ffc1a766c214174f9cbed2f45bcab data=pave jobs=20 done=0 todo=20
+2026-11-19T22:22:30+00:00 env: python 3.11.16 mlx 0.32.4 mlx_vlm 0.8.0 macOS 27.0.1 state={'swap_used_mb': 9743.62, 'vm_pressure_level': 2, 'cpu_speed_limit': None, 'low_power_mode': 0}
+2026-11-19T22:22:32+00:00 loaded in 2.0s; peak mem after load 3.07 GB; state={'swap_used_mb': 11002.5, 'vm_pressure_level': 2, 'cpu_speed_limit': None, 'low_power_mode': 0}
+2026-11-19T22:22:32+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:39+00:00 warmup 1/5 id=3120 ttft=5.01s total=7.20s peak=3.85GB
+2026-11-19T22:22:39+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:41+00:00 warmup 2/5 id=966 ttft=1.53s total=2.16s peak=3.85GB
+2026-11-19T22:22:42+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:45+00:00 warmup 3/5 id=5732 ttft=1.49s total=3.32s peak=3.85GB
+2026-11-19T22:22:45+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:47+00:00 warmup 4/5 id=5576 ttft=1.51s total=2.17s peak=3.85GB
+2026-11-19T22:22:47+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:50+00:00 warmup 5/5 id=5488 ttft=1.49s total=2.33s peak=3.85GB
+2026-11-19T22:22:50+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:52+00:00 [1/20] id=5739 rep=0 ttft=1.46s total=2.19s gen=58 peak=3.85GB swap=12216.38MB
+2026-11-19T22:22:52+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:22:57+00:00 [2/20] id=24136 rep=0 ttft=1.45s total=4.78s gen=256 peak=3.85GB swap=12203.0MB
+2026-11-19T22:22:57+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:00+00:00 [3/20] id=824 rep=0 ttft=1.52s total=3.21s gen=133 peak=3.85GB swap=12266.38MB
+2026-11-19T22:23:00+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:03+00:00 [4/20] id=3306 rep=0 ttft=1.47s total=2.87s gen=109 peak=3.85GB swap=12258.38MB
+2026-11-19T22:23:03+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:06+00:00 [5/20] id=1015 rep=0 ttft=1.58s total=3.09s gen=113 peak=3.85GB swap=12182.38MB
+2026-11-19T22:23:06+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:09+00:00 [6/20] id=40621 rep=0 ttft=1.52s total=2.56s gen=76 peak=3.85GB swap=12198.94MB
+2026-11-19T22:23:09+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:13+00:00 [7/20] id=17095 rep=0 ttft=1.57s total=3.14s gen=113 peak=3.85GB swap=12548.62MB
+2026-11-19T22:23:13+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:16+00:00 [8/20] id=5737 rep=0 ttft=1.53s total=3.60s gen=158 peak=3.85GB swap=12500.62MB
+2026-11-19T22:23:16+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:20+00:00 [9/20] id=1090 rep=0 ttft=1.68s total=3.27s gen=122 peak=3.85GB swap=12492.62MB
+2026-11-19T22:23:20+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:25+00:00 [10/20] id=24447 rep=0 ttft=1.50s total=5.08s gen=256 peak=3.86GB swap=12476.62MB
+2026-11-19T22:23:25+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:28+00:00 [11/20] id=1168 rep=0 ttft=1.55s total=2.80s gen=94 peak=3.85GB swap=12468.62MB
+2026-11-19T22:23:28+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:31+00:00 [12/20] id=40679 rep=0 ttft=1.48s total=2.65s gen=92 peak=3.85GB swap=12468.62MB
+2026-11-19T22:23:31+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:36+00:00 [13/20] id=5771 rep=0 ttft=1.49s total=4.81s gen=256 peak=3.85GB swap=12460.62MB
+2026-11-19T22:23:36+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:41+00:00 [14/20] id=24245 rep=0 ttft=1.53s total=4.82s gen=256 peak=3.85GB swap=12460.62MB
+2026-11-19T22:23:41+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:46+00:00 [15/20] id=24474 rep=0 ttft=1.47s total=4.80s gen=256 peak=3.85GB swap=12460.62MB
+2026-11-19T22:23:46+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:49+00:00 [16/20] id=40316 rep=0 ttft=1.45s total=2.93s gen=116 peak=3.85GB swap=12444.62MB
+2026-11-19T22:23:49+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:51+00:00 [17/20] id=40771 rep=0 ttft=1.43s total=2.55s gen=87 peak=3.85GB swap=12444.62MB
+2026-11-19T22:23:51+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:54+00:00 [18/20] id=822 rep=0 ttft=1.54s total=2.29s gen=59 peak=3.85GB swap=12436.62MB
+2026-11-19T22:23:54+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:56+00:00 [19/20] id=17227 rep=0 ttft=1.47s total=2.46s gen=78 peak=3.85GB swap=12436.62MB
+2026-11-19T22:23:56+00:00 WARNING on battery (allowed by --allow-battery): Now drawing from 'Battery Power'
+2026-11-19T22:23:59+00:00 [20/20] id=17411 rep=0 ttft=1.50s total=2.88s gen=108 peak=3.85GB swap=12436.62MB
+2026-11-19T22:23:59+00:00 done
