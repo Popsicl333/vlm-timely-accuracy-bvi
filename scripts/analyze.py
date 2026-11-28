@@ -347,6 +347,15 @@ def main():
             "acc_otherwise": float(np.mean([P[c][i]["hazard_correct"] for i in first_not_nearest]))}
         supp["decode_share_median"][c] = float(np.median([(P[c][i]["total_s"] - P[c][i]["ttft_s"]) /
                                                           P[c][i]["total_s"] for i in common_p]))
+    # per-session composition (for the per-session table)
+    comp = {}
+    for i in common_p:
+        it = pave_items[i]
+        d = comp.setdefault(it["session"], {"n": 0, "single_class": 0, "nearest": {}})
+        d["n"] += 1
+        d["single_class"] += len(it["harmful_classes"]) == 1
+        d["nearest"][it["gt_nearest"]] = d["nearest"].get(it["gt_nearest"], 0) + 1
+    supp["session_composition"] = comp
     summary["supplementary"] = supp
     write_csv(out / "errors_nearest.csv", [{"config": c, **supp["errors"][c]} for c in configs])
 
@@ -354,6 +363,7 @@ def main():
         json.dump(summary, f, indent=2)
 
     make_figures(out, configs, P, common_p, grid, curves, chance)
+    make_tradeoff(out, configs, summary, chance)
     print(json.dumps({"n_pave": len(common_p), "n_vqa": len(common_v), "configs": configs}))
 
 
@@ -415,6 +425,37 @@ def make_figures(out, configs, P, ids, grid, curves, chance=None):
     fig.tight_layout()
     fig.savefig(out / "fig_timely.pdf")
     fig.savefig(out / "fig_timely.png", dpi=200)
+    plt.close(fig)
+
+
+def make_tradeoff(out, configs, summary, chance):
+    """Median total latency vs hazard accuracy, with bootstrap / Wilson CIs."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    color = {"3b-bf16": "#08306b", "3b-8bit": "#2171b5", "3b-4bit": "#6baed6",
+             "7b-8bit": "#a63603", "7b-4bit": "#fd8d3c"}
+    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    for c in configs:
+        r1, r2 = summary["rq1"][c], summary["rq2"][c]
+        x, y = r1["total_median"], 100 * r2["hazard_correct"]
+        xe = [[x - r1["total_median_ci"][0]], [r1["total_median_ci"][1] - x]]
+        ye = [[y - 100 * r2["hazard_correct_ci"][0]], [100 * r2["hazard_correct_ci"][1] - y]]
+        ax.errorbar(x, y, xerr=xe, yerr=ye, fmt="o" if c.startswith("3b") else "s", color=color[c],
+                    ms=5, capsize=2, lw=0.8)
+        off = {"7b-4bit": (-16, 15), "3b-bf16": (6, -10)}.get(c, (6, 3))
+        ax.annotate(LABEL[c], (x, y), textcoords="offset points", xytext=off, fontsize=6.5)
+    if chance is not None:
+        ax.axhline(100 * chance, color="gray", lw=0.8)
+        ax.text(2.5, 100 * chance + 1, "random pick from list", fontsize=6, color="gray")
+    ax.set_xlabel("Median total latency (s)")
+    ax.set_ylabel("Nearest hazard correct (%)")
+    ax.set_xlim(2, 8.5)
+    ax.set_ylim(10, 55)
+    ax.grid(lw=0.3, alpha=0.5)
+    fig.tight_layout()
+    fig.savefig(out / "fig_tradeoff.pdf")
+    fig.savefig(out / "fig_tradeoff.png", dpi=200)
     plt.close(fig)
 
 
